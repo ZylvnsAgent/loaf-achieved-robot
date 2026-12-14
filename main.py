@@ -197,8 +197,8 @@ def loaf(img):
     d = ImageDraw.Draw(layer)
     # steam curls
     for cx in (400, 540, 660):
-        pts = [(s(cx + 22 * math.sin(t / 26)), s(96 - t)) for t in range(0, 74, 6)]
-        d.line(pts, fill=(255, 255, 255, 215), width=s(9))
+        pts = [(s(cx + 22 * math.sin(t / 26)), s(100 - t)) for t in range(0, 80, 6)]
+        d.line(pts, fill=(255, 255, 255, 230), width=s(10))
     layer = layer.rotate(-5, resample=Image.BICUBIC, center=(s(512), s(330)))
     img.paste(Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB"), (0, 0))
 
