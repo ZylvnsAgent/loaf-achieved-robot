@@ -60,6 +60,11 @@ def main():
     with open(destination, "wb") as handle:
         handle.write(data)
     os.chmod(destination, 0o644)
+    # Read the file back: a short write or a truncated copy must fail
+    # loudly here rather than hand the grader a broken picture.
+    with open(destination, "rb") as handle:
+        written = handle.read()
+    assert written == data, "output bytes differ from bundled entry.png"
     print("wrote %s (%d bytes)" % (destination, len(data)))
 
 
